@@ -9,7 +9,7 @@ class TaskManagementScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Manage Tasks')),
+      appBar: AppBar(centerTitle: true, title: const Text('Manage Tasks')),
       body: Consumer<TimeEntryProvider>(
         builder: (context, provider, child) {
           if (provider.tasks.isEmpty) {

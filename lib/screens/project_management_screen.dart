@@ -10,7 +10,7 @@ class ProjectManagementScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Manage Projects')),
+      appBar: AppBar(centerTitle: true,title: const Text('Manage Projects')),
       body: Consumer<TimeEntryProvider>(
         builder: (context, provider, child) {
           if (provider.projects.isEmpty) {

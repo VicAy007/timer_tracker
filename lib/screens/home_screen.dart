@@ -18,6 +18,7 @@ class HomeScreen extends StatelessWidget {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
+          centerTitle: true,
           title: const Text('Time Entries'),
           bottom: const TabBar(
             tabs: [

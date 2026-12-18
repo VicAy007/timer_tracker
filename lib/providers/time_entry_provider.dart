@@ -131,11 +131,12 @@ class TimeEntryProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void deleteTask(String id) {
-    _tasks.removeWhere((task) => task.id == id);
-    _saveTasks();
-    notifyListeners();
-  }
+void deleteTask(String id) {
+  _tasks = _tasks.where((task) => task.id != id).toList();
+  _saveTasks();
+  notifyListeners();
+}
+
 
   String projectNameById(String id) =>
       _projects.firstWhereOrNull((p) => p.id == id)?.name ?? id;

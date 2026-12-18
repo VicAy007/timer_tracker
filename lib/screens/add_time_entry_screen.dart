@@ -50,7 +50,13 @@ class _AddTimeEntryScreenState extends State<AddTimeEntryScreen> {
     _selectedTaskId ??= tasks.isNotEmpty ? tasks.first.id : null;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Add Time Entry')),
+      appBar: AppBar(
+        centerTitle: true,
+        title: const Text(
+          'Add Time Entry',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Form(
