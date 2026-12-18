@@ -1,17 +1,3 @@
-class Project {
-  final String id;
-  final String name;
-
-  Project({required this.id, required this.name});
-}
-
-class Task {
-  final String id;
-  final String name;
-
-  Task({required this.id, required this.name});
-}
-
 class TimeEntry {
   final String id;
   final String projectId;
@@ -20,7 +6,7 @@ class TimeEntry {
   final DateTime date;
   final String notes;
 
-  TimeEntry({
+  const TimeEntry({
     required this.id,
     required this.projectId,
     required this.taskId,
@@ -28,4 +14,22 @@ class TimeEntry {
     required this.date,
     required this.notes,
   });
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'projectId': projectId,
+        'taskId': taskId,
+        'totalTime': totalTime,
+        'date': date.toIso8601String(),
+        'notes': notes,
+      };
+
+  factory TimeEntry.fromJson(Map<String, dynamic> json) => TimeEntry(
+        id: json['id'] as String,
+        projectId: json['projectId'] as String,
+        taskId: json['taskId'] as String,
+        totalTime: (json['totalTime'] as num).toDouble(),
+        date: DateTime.parse(json['date'] as String),
+        notes: json['notes'] as String,
+      );
 }

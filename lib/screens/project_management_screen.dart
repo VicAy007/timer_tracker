@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:time_tracker/provider/time_entry_provider.dart';
+
+import '../providers/time_entry_provider.dart';
+import '../widgets/add_project_dialog.dart';
 
 class ProjectManagementScreen extends StatelessWidget {
   const ProjectManagementScreen({super.key});
@@ -11,32 +13,35 @@ class ProjectManagementScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Manage Projects')),
       body: Consumer<TimeEntryProvider>(
         builder: (context, provider, child) {
-          // Remplacez `provider.projects` par la liste correspondante de votre provider
-          final projects = provider.entries;
-
-          if (projects.isEmpty) {
-            return const Center(child: Text('No projects yet'));
+          if (provider.projects.isEmpty) {
+            return const Center(child: Text('No projects available.'));
           }
-
           return ListView.builder(
-            itemCount: projects.length,
+            itemCount: provider.projects.length,
             itemBuilder: (context, index) {
-              final project = projects[index];
+              final project = provider.projects[index];
               return ListTile(
-                title: Text(project.toString()),
-                onTap: () {
-                  // Edit or inspect project
-                },
+                title: Text(project.name),
+                trailing: IconButton(
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: () => provider.deleteProject(project.id),
+                ),
               );
             },
           );
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // Add new project
-        },
         tooltip: 'Add Project',
+        onPressed: () async {
+          final name = await showDialog<String>(
+            context: context,
+            builder: (_) => const AddProjectDialog(),
+          );
+          if (name != null && context.mounted) {
+            context.read<TimeEntryProvider>().addProject(name);
+          }
+        },
         child: const Icon(Icons.add),
       ),
     );

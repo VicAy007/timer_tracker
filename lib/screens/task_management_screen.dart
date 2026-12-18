@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:time_tracker/provider/time_entry_provider.dart';
+import 'package:time_tracker/widgets/add_task_dialog.dart';
+import 'package:time_tracker/providers/time_entry_provider.dart';
 
 class TaskManagementScreen extends StatelessWidget {
   const TaskManagementScreen({super.key});
@@ -11,32 +12,35 @@ class TaskManagementScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Manage Tasks')),
       body: Consumer<TimeEntryProvider>(
         builder: (context, provider, child) {
-          // Remplacez `provider.tasks` par la propriété réelle de votre provider
-          final tasks = provider.entries;
-
-          if (tasks.isEmpty) {
-            return const Center(child: Text('No tasks yet'));
+          if (provider.tasks.isEmpty) {
+            return const Center(child: Text('No tasks available.'));
           }
-
           return ListView.builder(
-            itemCount: tasks.length,
+            itemCount: provider.tasks.length,
             itemBuilder: (context, index) {
-              final task = tasks[index];
+              final task = provider.tasks[index];
               return ListTile(
-                title: Text(task.toString()),
-                onTap: () {
-                  // Edit or toggle task
-                },
+                title: Text(task.name),
+                trailing: IconButton(
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: () => provider.deleteTask(task.id),
+                ),
               );
             },
           );
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // Add new task
-        },
         tooltip: 'Add Task',
+        onPressed: () async {
+          final name = await showDialog<String>(
+            context: context,
+            builder: (_) => const AddTaskDialog(),
+          );
+          if (name != null && context.mounted) {
+            context.read<TimeEntryProvider>().addTask(name);
+          }
+        },
         child: const Icon(Icons.add),
       ),
     );
